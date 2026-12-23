@@ -28,7 +28,8 @@ let package = Package(
             ],
             capabilities: [
                 .microphone(purposeString: "The microphone is your radio: you talk to ATC with it."),
-                .speechRecognition(purposeString: "Speech recognition turns your radio calls into text for the AI controller.")
+                .speechRecognition(purposeString: "Speech recognition turns your radio calls into text for the AI controller."),
+                .localNetwork(purposeString: "AI ATC connects to Infinite Flight on your network to read your callsign, position and radio.")
             ]
         )
     ],
