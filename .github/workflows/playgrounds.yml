@@ -1,0 +1,40 @@
+name: Check Swift Playgrounds version
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  playgrounds:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the app code into the Playgrounds project
+        run: cp AIATC/*.swift "playgrounds/AI ATC.swiftpm/"
+
+      - name: List schemes
+        working-directory: playgrounds/AI ATC.swiftpm
+        run: xcodebuild -list || true
+
+      - name: Build it like Swift Playgrounds does
+        working-directory: playgrounds/AI ATC.swiftpm
+        run: |
+          set -o pipefail
+          xcodebuild -scheme "AI ATC" -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: |BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+      - name: Zip the checked Playgrounds project
+        if: success()
+        run: |
+          cd playgrounds
+          rm -f "AI ATC.swiftpm/build.log"
+          zip -qr ../AI-ATC-Playgrounds.zip "AI ATC.swiftpm" -x "*/.build/*" "*/.swiftpm/*"
+
+      - name: Upload it
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-ATC-Playgrounds
+          path: AI-ATC-Playgrounds.zip
