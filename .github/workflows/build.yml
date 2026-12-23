@@ -3,6 +3,9 @@ name: Build AI ATC
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'playgrounds/**'
+      - '.github/workflows/playgrounds.yml'
   workflow_dispatch:
 
 permissions:
