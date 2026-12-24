@@ -15,12 +15,14 @@ jobs:
       - name: Copy the app code into the Playgrounds project
         run: cp AIATC/*.swift "playgrounds/AI ATC.swiftpm/"
 
+      - name: Draw the app icon
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+          python3 scripts/make_icon.py
+          cp AIATC/Assets.xcassets/AppIcon.appiconset/icon-1024.png "playgrounds/AI ATC.swiftpm/Assets.xcassets/AppIcon.appiconset/"
+
       - name: Xcode version
         run: xcodebuild -version
-
-      - name: List schemes
-        working-directory: playgrounds/AI ATC.swiftpm
-        run: xcodebuild -list || true
 
       - name: Build it like Swift Playgrounds does
         working-directory: playgrounds/AI ATC.swiftpm

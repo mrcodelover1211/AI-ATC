@@ -15,7 +15,7 @@ let package = Package(
             bundleIdentifier: "com.zaknitchor.aiatc",
             displayVersion: "1.0",
             bundleVersion: "1",
-            appIcon: .placeholder(icon: .plane),
+            appIcon: .asset("AppIcon"),
             supportedDeviceFamilies: [
                 .pad,
                 .phone
